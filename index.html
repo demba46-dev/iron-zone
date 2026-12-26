@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRON ZONE — منطقة الحديد | لعبة باتل رويال ثلاثية الأبعاد</title>
+  <meta name="description" content="حمّل والعب IRON ZONE — منطقة الحديد، لعبة Battle Royale ثلاثية الأبعاد تكتيكية تعمل على الكمبيوتر والجوال مع دعم اللعب بدون إنترنت، تثبيت مباشر كـ PWA، وحزم سطح المكتب والجوال." />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-CwphxzZP.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-nCjqv-sH.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="navBrand">
+        <img src="./assets/icon-192.png" alt="IRON ZONE Emblem" width="40" height="40" />
+        <span class="brand-text">
+          <span class="brand-en">IRON ZONE</span>
+          <span class="brand-ar" data-i18n="brandSub">منطقة الحديد</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features" data-i18n="navFeatures">المزايا</a></li>
+        <li><a href="#arsenal" data-i18n="navArsenal">الأسلحة</a></li>
+        <li><a href="#map" data-i18n="navMap">الخريطة</a></li>
+        <li><a href="#download" data-i18n="navDownload">مركز التحميل</a></li>
+        <li><a href="#controls" data-i18n="navControls">التحكم</a></li>
+        <li><a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <a href="./play.html" class="btn btn-primary btn-sm nav-play-btn" id="navPlayBtn" data-i18n="btnPlayNow">العب الآن</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="./assets/hero.jpg" alt="IRON ZONE battleground" />
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-kicker" data-i18n="heroKicker">TACTICAL 3D BATTLE ROYALE • v1.2.0</span>
+          <h1 class="hero-title">IRON ZONE</h1>
+          <div class="hero-subtitle" data-i18n="heroSubtitle">منطقة الحديد — البقاء للأذكى والأسرع</div>
+          <p class="hero-desc" data-i18n="heroDesc">
+            اقفز بالمظلة فوق جزيرة متوسطية محاصرة بالدائرة الزرقاء، اجمع الأسلحة والمناظير والدروع، قاتل خصوماً أذكياء في مبانٍ وموانئ مفتوحة، وكن الناجي الأخير. جاهزة للعب الفوري أو التحميل والتثبيت على الكمبيوتر والجوال.
+          </p>
+          <div class="hero-cta">
+            <a href="./play.html" class="btn btn-primary btn-lg" id="heroPlayBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              <span data-i18n="btnPlayNow">العب الآن</span>
+            </a>
+            <a href="#download" class="btn btn-secondary btn-lg" id="heroDownloadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span data-i18n="btnDownloadCenter">تحميل وتثبيت اللعبة</span>
+            </a>
+          </div>
+          <div class="platform-strip">
+            <span data-i18n="platWeb">WebGL متصفح مباشر</span>
+            <span>•</span>
+            <span data-i18n="platWin">Windows / macOS / Linux</span>
+            <span>•</span>
+            <span data-i18n="platMobile">Android & iOS (PWA / Capacitor)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="metrics-bar">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-val">24</div>
+          <div class="metric-label" data-i18n="statPlayers">مقاتلاً في كل مباراة</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">5 + G</div>
+          <div class="metric-label" data-i18n="statWeapons">أسلحة تكتيكية + قنابل يدوية</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">5</div>
+          <div class="metric-label" data-i18n="statZones">مراحل للدائرة الآمنة</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">60 FPS</div>
+          <div class="metric-label" data-i18n="statFps">محرك WebGL ثلاثي الأبعاد</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="featEyebrow">CORE EXPERIENCE</div>
+          <h2 class="section-title" data-i18n="featTitle">ميكانيكيات باتل رويال متكاملة</h2>
+          <p class="section-lead" data-i18n="featLead">مصممة لتمنحك نفس التوتر التكتيكي والإيقاع السريع في خريطة مفتوحة دون الحاجة لتثبيت عشرات الجيجابايت.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-num">01</div>
+            <h3 class="feature-title" data-i18n="f1Title">هبوط بالمظلة قابل للتوجيه</h3>
+            <p class="feature-desc" data-i18n="f1Desc">تبدأ كل مباراة وأنت تهبط من الجو فوق الجزيرة. وجّه مظلتك نحو الميناء أو القاعدة العسكرية أو القرية، مع عدّاد ارتفاع وهبوط سريع اختياري.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">02</div>
+            <h3 class="feature-title" data-i18n="f2Title">منظور ثالث وأول مع مناظير</h3>
+            <p class="feature-desc" data-i18n="f2Desc">بدّل بحرية بين المنظور الثالث (TPP) والمنظور الأول (FPP) بالضغط على V، واستخدم التصويب الدقيق ADS بالزر الأيمن مع عدسات Red Dot و4x.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">03</div>
+            <h3 class="feature-title" data-i18n="f3Title">ذكاء اصطناعي حيّ ومنافس</h3>
+            <p class="feature-desc" data-i18n="f3Desc">الخصوم يهاجمون بعضهم البعض أيضاً، يجمعون الأسلحة، يتحركون داخل المنطقة الآمنة، يناورون أثناء الاشتباك، ويسقطون صناديق غنائم كاملة عند هزيمتهم.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">04</div>
+            <h3 class="feature-title" data-i18n="f4Title">إنزال جوي ودائرة متقلصة</h3>
+            <p class="feature-desc" data-i18n="f4Desc">صناديق إمداد تهبط بمظلة ودخان أحمر كثيف تحتوي على قنّاصة Kar98k ودروع مستوى 3. بينما تتقلص المنطقة الزرقاء لإجبار الجميع على المواجهة الأخيرة.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">05</div>
+            <h3 class="feature-title" data-i18n="f5Title">نظام دروع وإسعافات وقنابل</h3>
+            <p class="feature-desc" data-i18n="f5Desc">خوذ وسترات واقية بثلاث مستويات تقلل الضرر بفعالية، حقائب إسعاف مع شريط علاج، ومشروبات طاقة، وقنابل يدوية بموجة انفجار وشظايا.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">06</div>
+            <h3 class="feature-title" data-i18n="f6Title">صوتيات تفاعلية وتحكم باللمس</h3>
+            <p class="feature-desc" data-i18n="f6Desc">مؤثرات صوتية مولدة لحظياً عبر Web Audio API لكل سلاح وخطوة وانفجار وإصابة رأس، مع عصا تحكم وأزرار لمس متكاملة لأجهزة الجوال والتابلت.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arsenal -->
+    <section class="section section-alt" id="arsenal">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="arsEyebrow">TACTICAL ARMORY</div>
+          <h2 class="section-title" data-i18n="arsTitle">ترسانة الأسلحة والعتاد</h2>
+          <p class="section-lead" data-i18n="arsLead">لكل سلاح صوت خاص، ومعدل ارتداد، وانتشار رصاص، ومؤثرات لهب ونماذج ثلاثية الأبعاد مميزة.</p>
+        </div>
+
+        <div class="arsenal-layout">
+          <div class="arsenal-visual">
+            <img src="./assets/weapons.jpg" alt="IRON ZONE Armory" />
+            <div class="arsenal-caption">
+              <div class="arsenal-caption-title" id="arsenalCaptionName">M4A1 Tactical</div>
+              <div class="arsenal-caption-sub" id="arsenalCaptionClass" data-i18n="arsCapDefault">بندقية هجومية متوازنة</div>
+            </div>
+          </div>
+
+          <div class="arsenal-panel">
+            <div class="weapon-tabs" id="weaponTabs" role="tablist"></div>
+            <div class="weapon-detail" id="weaponDetail">
+              <div class="weapon-name-row">
+                <h3 class="weapon-name" id="wName">M4A1 Tactical</h3>
+                <span class="weapon-class" id="wClass">AR</span>
+              </div>
+              <p class="weapon-desc" id="wDesc"></p>
+
+              <div class="stat-bars">
+                <div class="stat-row">
+                  <div class="stat-row-top"><span data-i18n="lblDamage">الضرر</span><span id="wDamageVal">0</span></div>
+                  <div class="stat-track"><div class="stat-fill" id="wDamageBar" style="width:0%"></div></div>
+                </div>
+                <div class="stat-row">
+                  <div class="stat-row-top"><span data-i18n="lblFireRate">معدل الإطلاق</span><span id="wRateVal">0</span></div>
+                  <div class="stat-track"><div class="stat-fill" id="wRateBar" style="width:0%"></div></div>
+                </div>
+                <div class="stat-row">
+                  <div class="stat-row-top"><span data-i18n="lblRange">المدى الفعّال</span><span id="wRangeVal">0</span></div>
+                  <div class="stat-track"><div class="stat-fill" id="wRangeBar" style="width:0%"></div></div>
+                </div>
+                <div class="stat-row">
+                  <div class="stat-row-top"><span data-i18n="lblControl">الثبات والتحكم</span><span id="wControlVal">0</span></div>
+                  <div class="stat-track"><div class="stat-fill" id="wControlBar" style="width:0%"></div></div>
+                </div>
+              </div>
+
+              <div class="weapon-meta">
+                <div class="meta-cell">
+                  <div class="meta-val" id="wMag">30</div>
+                  <div class="meta-lbl" data-i18n="lblMag">السعة</div>
+                </div>
+                <div class="meta-cell">
+                  <div class="meta-val" id="wReload">2.1s</div>
+                  <div class="meta-lbl" data-i18n="lblReload">التعبئة</div>
+                </div>
+                <div class="meta-cell">
+                  <div class="meta-val" id="wAmmo">5.56</div>
+                  <div class="meta-lbl" data-i18n="lblAmmo">الذخيرة</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section class="section" id="map">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="mapEyebrow">ISLAND BATTLEGROUND</div>
+          <h2 class="section-title" data-i18n="mapTitle">خريطة جزيرة الحديد</h2>
+          <p class="section-lead" data-i18n="mapLead">خمس مناطق رئيسية متصلة بطرق ترابية ومبانٍ مفتوحة قابلة للدخول. اضغط على أي نقطة لاكتشاف مستوى الغنائم.</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-frame" id="mapFrame">
+            <img src="./assets/map-aerial.jpg" alt="Aerial map of Iron Island" />
+            <button type="button" class="map-pin active" style="left:50%;top:42%" data-poi="base" aria-label="Military Base">1</button>
+            <button type="button" class="map-pin" style="left:25%;top:55%" data-poi="harbor" aria-label="Cargo Harbor">2</button>
+            <button type="button" class="map-pin" style="left:72%;top:70%" data-poi="village" aria-label="Coastal Village">3</button>
+            <button type="button" class="map-pin" style="left:64%;top:22%" data-poi="tower" aria-label="Radio Tower">4</button>
+            <button type="button" class="map-pin" style="left:36%;top:31%" data-poi="warehouse" aria-label="Warehouses">5</button>
+          </div>
+          <div class="poi-list" id="poiList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Center -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-eyebrow" data-i18n="dlEyebrow">OFFICIAL DOWNLOAD CENTER</div>
+          <h2 class="section-title" data-i18n="dlTitle">حمّل وثبّت اللعبة بالطريقة المناسبة لجهازك</h2>
+          <p class="section-lead" data-i18n="dlLead">جميع الحزم رسمية ونظيفة وجاهزة للتشغيل الفوري أو النشر. يمكنك التثبيت المباشر من المتصفح أو تحميل حزمة ZIP كاملة.</p>
+        </div>
+
+        <div class="download-grid">
+          <!-- PWA Direct Install -->
+          <article class="download-card featured">
+            <div class="download-top">
+              <div>
+                <h3 class="download-title" data-i18n="dlPwaTitle">التثبيت المباشر كتطبيق (PWA)</h3>
+              </div>
+              <span class="download-tag" data-i18n="dlRecommended">موصى به</span>
+            </div>
+            <p class="download-desc" data-i18n="dlPwaDesc">
+              أسهل وأسرع طريقة على Android وiPhone وWindows وmacOS. تظهر أيقونة اللعبة على شاشتك الرئيسية بملء الشاشة وتعمل بدون إنترنت بعد التحميل الأول.
+            </p>
+            <div class="download-meta">
+              <span>v1.2.0</span>
+              <span>WebGL + SW</span>
+              <span data-i18n="dlAutoUpdate">تحديث تلقائي</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="installPwaBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span data-i18n="dlPwaBtn">تثبيت التطبيق على الجهاز</span>
+            </button>
+          </article>
+
+          <!-- Offline Web ZIP -->
+          <article class="download-card">
+            <div class="download-top">
+              <div>
+                <h3 class="download-title" data-i18n="dlZipTitle">حزمة الويب للعب بدون إنترنت (ZIP)</h3>
+              </div>
+              <span class="download-tag" data-i18n="dlAllOs">كل الأنظمة</span>
+            </div>
+            <p class="download-desc" data-i18n="dlZipDesc">
+              النسخة المبنية الكاملة من الموقع واللعبة مع ملف تشغيل محلي بنقرة واحدة (`Start-Game.bat` و`start-game.sh`) لحفظها ومشاركتها أو رفعها على أي استضافة.
+            </p>
+            <div class="download-meta">
+              <span>v1.2.0</span>
+              <span id="metaOfflineSize">-- KB</span>
+              <span>ZIP</span>
+            </div>
+            <a href="./downloads/iron-zone-offline-web.zip" download class="btn btn-secondary btn-block" id="dlOfflineLink">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span data-i18n="dlZipBtn">تحميل الحزمة الكاملة (ZIP)</span>
+            </a>
+            <div class="checksum-note" id="metaOfflineHash"></div>
+          </article>
+
+          <!-- Desktop Electron Starter -->
+          <article class="download-card">
+            <div class="download-top">
+              <div>
+                <h3 class="download-title" data-i18n="dlDeskTitle">حزمة تطبيق سطح المكتب (Electron)</h3>
+              </div>
+              <span class="download-tag">Windows / Linux / macOS</span>
+            </div>
+            <p class="download-desc" data-i18n="dlDeskDesc">
+              مشروع تغليف سطح المكتب الكامل مع نافذة ملء شاشة، أيقونة رسمية، وإعدادات `electron-builder` لإنتاج ملف `.exe` أو `.AppImage` أو `.dmg` رسمي.
+            </p>
+            <div class="download-meta">
+              <span>v1.2.0</span>
+              <span id="metaDesktopSize">-- KB</span>
+              <span>Electron Ready</span>
+            </div>
+            <a href="./downloads/iron-zone-desktop-package.zip" download class="btn btn-secondary btn-block" id="dlDesktopLink">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span data-i18n="dlDeskBtn">تحميل حزمة سطح المكتب</span>
+            </a>
+            <div class="checksum-note" id="metaDesktopHash"></div>
+          </article>
+
+          <!-- Mobile Capacitor Starter -->
+          <article class="download-card">
+            <div class="download-top">
+              <div>
+                <h3 class="download-title" data-i18n="dlMobTitle">حزمة الجوال (Android / iOS Starter)</h3>
+              </div>
+              <span class="download-tag">Capacitor</span>
+            </div>
+            <p class="download-desc" data-i18n="dlMobDesc">
+              إعداد Capacitor جاهز مع `capacitor.config.json` والملفات المبنية ودليل واضح لتحويل اللعبة إلى ملف `.apk` للأندرويد أو مشروع Xcode لـ iOS.
+            </p>
+            <div class="download-meta">
+              <span>v1.2.0</span>
+              <span id="metaMobileSize">-- KB</span>
+              <span>APK / IPA Ready</span>
+            </div>
+            <a href="./downloads/iron-zone-mobile-starter.zip" download class="btn btn-secondary btn-block" id="dlMobileLink">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+              <span data-i18n="dlMobBtn">تحميل حزمة الجوال</span>
+            </a>
+            <div class="checksum-note" id="metaMobileHash"></div>
+          </article>
+        </div>
+
+        <div class="specs-changelog">
+          <div class="panel-box">
+            <h3 class="panel-title" data-i18n="specTitle">متطلبات التشغيل</h3>
+            <table class="specs-table">
+              <thead>
+                <tr>
+                  <th data-i18n="specComponent">المواصفات</th>
+                  <th data-i18n="specMin">الحد الأدنى</th>
+                  <th data-i18n="specRec">الموصى به</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="specOs">النظام</td>
+                  <td>Windows 10 / Android 9 / iOS 15</td>
+                  <td>Windows 11 / macOS 13+ / Android 12+</td>
+                </tr>
+                <tr>
+                  <td data-i18n="specCpu">المعالج</td>
+                  <td data-i18n="specCpuMin">ثنائي النواة 2.0GHz</td>
+                  <td data-i18n="specCpuRec">رباعي النواة 2.8GHz+</td>
+                </tr>
+                <tr>
+                  <td data-i18n="specRam">الذاكرة (RAM)</td>
+                  <td>2 GB</td>
+                  <td>4 GB+</td>
+                </tr>
+                <tr>
+                  <td data-i18n="specGpu">الرسوميات</td>
+                  <td>WebGL 2.0</td>
+                  <td data-i18n="specGpuRec">بطاقة رسوميات مدمجة حديثة أو منفصلة</td>
+                </tr>
+                <tr>
+                  <td data-i18n="specBrowser">المتصفح</td>
+                  <td>Chrome / Edge / Safari / Firefox</td>
+                  <td data-i18n="specBrowserRec">أحدث إصدار مع تسريع الأجهزة</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-box">
+            <h3 class="panel-title" data-i18n="logTitle">سجل التحديث — v1.2.0</h3>
+            <ul class="changelog-list">
+              <li data-i18n="log1">إطلاق جزيرة الحديد بخمس مناطق قتالية ومبانٍ مفتوحة قابلة للدخول.</li>
+              <li data-i18n="log2">نظام الهبوط بالمظلة، الإنزال الجوي بدخان أحمر، والدائرة الزرقاء بـ 5 مراحل.</li>
+              <li data-i18n="log3">إضافة 5 أسلحة مع مناظير Red Dot و4x وقنابل يدوية بموجة انفجار.</li>
+              <li data-i18n="log4">ذكاء اصطناعي يتقاتل فيما بينه ويسقط صناديق غنائم كاملة.</li>
+              <li data-i18n="log5">توفير حزم تحميل ZIP رسمية للويب وسطح المكتب والجوال مع بصمة SHA-256.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="section" id="controls">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="ctrlEyebrow">QUICK BRIEFING</div>
+          <h2 class="section-title" data-i18n="ctrlTitle">مفاتيح التحكم</h2>
+          <p class="section-lead" data-i18n="ctrlLead">مألوفة فوراً لمحبي ألعاب التصويب التكتيكية، مع دعم تلقائي لأزرار اللمس على الهواتف والأجهزة اللوحية.</p>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-card"><kbd class="kbd">WASD</kbd><span class="control-label" data-i18n="cMove">الحركة في جميع الاتجاهات</span></div>
+          <div class="control-card"><kbd class="kbd">LMB</kbd><span class="control-label" data-i18n="cFire">إطلاق النار</span></div>
+          <div class="control-card"><kbd class="kbd">RMB</kbd><span class="control-label" data-i18n="cAds">التصويب / المنظار (ADS)</span></div>
+          <div class="control-card"><kbd class="kbd">V</kbd><span class="control-label" data-i18n="cCam">تبديل المنظور TPP / FPP</span></div>
+          <div class="control-card"><kbd class="kbd">Shift</kbd><span class="control-label" data-i18n="cSprint">الركض السريع</span></div>
+          <div class="control-card"><kbd class="kbd">C</kbd><span class="control-label" data-i18n="cCrouch">الانحناء والتخفي</span></div>
+          <div class="control-card"><kbd class="kbd">R</kbd><span class="control-label" data-i18n="cReload">إعادة تعبئة الذخيرة</span></div>
+          <div class="control-card"><kbd class="kbd">F / E</kbd><span class="control-label" data-i18n="cLoot">التقاط الأسلحة والغنائم</span></div>
+          <div class="control-card"><kbd class="kbd">1 - 4</kbd><span class="control-label" data-i18n="cSlots">تبديل السلاح</span></div>
+          <div class="control-card"><kbd class="kbd">G</kbd><span class="control-label" data-i18n="cGrenade">رمي قنبلة يدوية</span></div>
+          <div class="control-card"><kbd class="kbd">H</kbd><span class="control-label" data-i18n="cHeal">استخدام حقيبة الإسعاف</span></div>
+          <div class="control-card"><kbd class="kbd">M</kbd><span class="control-label" data-i18n="cMap">فتح الخريطة التكتيكية</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-eyebrow">FAQ</div>
+          <h2 class="section-title" data-i18n="faqTitle">الأسئلة الشائعة</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">هل اللعبة مجانية وتعمل بدون إنترنت؟</summary>
+            <div class="faq-answer" data-i18n="a1">نعم، اللعبة مجانية بالكامل. بمجرد تثبيتها كـ PWA أو تحميل حزمة الويب (ZIP)، يمكنك اللعب في أي وقت بدون الحاجة لاتصال مستمر بالإنترنت.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">كيف أثبت اللعبة على هاتف Android أو iPhone؟</summary>
+            <div class="faq-answer" data-i18n="a2">على Android (متصفح Chrome)، اضغط على «تثبيت التطبيق على الجهاز» أو من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية». على iPhone (متصفح Safari)، اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». كما نوفر حزمة Capacitor لتوليد ملف APK/IPA خاص بك.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">كيف أنشر الموقع رسمياً ليقوم أي شخص بالتحميل منه؟</summary>
+            <div class="faq-answer" data-i18n="a3">ارفع مجلد dist المبني إلى استضافة مجانية مثل Cloudflare Pages أو Vercel أو Netlify أو GitHub Pages. سيعمل الموقع وروابط التحميل والتثبيت المباشر (PWA) فوراً عبر رابط HTTPS رسمي.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">هل تتضمن اللعبة حالياً سيرفرات أونلاين ضد لاعبين حقيقيين؟</summary>
+            <div class="faq-answer" data-i18n="a4">الإصدار الحالي v1.2.0 مصمم للعب الفردي التكتيكي ضد 23 بوت ذكي (يتقاتلون فيما بينهم أيضاً) لضمان استقرار الأداء وعدم الحاجة لسيرفر مدفوع. المعمارية البرمجية مفصولة وجاهزة لإضافة خادم WebSockets/Colyseus مستقبلاً.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 data-i18n="ctaTitle">جاهز للهبوط فوق جزيرة الحديد؟</h2>
+            <p data-i18n="ctaDesc">ابدأ اللعب فوراً في متصفحك بملء الشاشة أو حمّل نسختك الخاصة للكمبيوتر والجوال الآن.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="./play.html" class="btn btn-primary btn-lg" data-i18n="btnPlayNow">العب الآن</a>
+            <a href="#download" class="btn btn-secondary btn-lg" data-i18n="btnDownloadCenter">تحميل وتثبيت اللعبة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="./assets/icon-192.png" alt="IRON ZONE" width="34" height="34" />
+        <span class="brand-text">
+          <span class="brand-en" style="font-size:1.05rem">IRON ZONE</span>
+          <span class="brand-ar" data-i18n="brandSub">منطقة الحديد</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="./play.html" data-i18n="btnPlayNow">العب الآن</a>
+        <a href="#features" data-i18n="navFeatures">المزايا</a>
+        <a href="#arsenal" data-i18n="navArsenal">الأسلحة</a>
+        <a href="#download" data-i18n="navDownload">مركز التحميل</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">
+        IRON ZONE © 2026 — مشروع لعبة تكتيكية أصلية مستوحاة من ألعاب الباتل رويال. غير تابعة لـ Krafton أو PUBG Corporation.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Manual PWA Install Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="installModalTitle" data-i18n="modalTitle">خطوات التثبيت المباشر</h3>
+        <button type="button" class="modal-close" id="closeInstallModal" aria-label="Close">×</button>
+      </div>
+      <div class="install-steps">
+        <div class="install-step">
+          <strong data-i18n="msAndroidTitle">Android — Chrome / Edge</strong>
+          <p data-i18n="msAndroidDesc">اضغط على القائمة (⋮) في أعلى المتصفح ثم اختر «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».</p>
+        </div>
+        <div class="install-step">
+          <strong data-i18n="msIosTitle">iPhone / iPad — Safari</strong>
+          <p data-i18n="msIosDesc">اضغط زر المشاركة (↑) أسفل الشاشة ثم اختر «إضافة إلى الشاشة الرئيسية» لتشغيلها بملء الشاشة.</p>
+        </div>
+        <div class="install-step">
+          <strong data-i18n="msDeskTitle">الكمبيوتر — Chrome / Edge</strong>
+          <p data-i18n="msDeskDesc">اضغط أيقونة التثبيت (+) داخل شريط العنوان، أو حمّل حزمة الويب (ZIP) أو حزمة Electron من مركز التحميل.</p>
+        </div>
+      </div>
+      <a href="./play.html" class="btn btn-primary btn-block" data-i18n="modalLaunchBtn">افتح اللعبة الآن للتثبيت المباشر</a>
+    </div>
+  </div>
+
+</body>
+</html>

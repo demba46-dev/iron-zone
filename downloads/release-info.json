@@ -1,0 +1,16 @@
+{
+  "version": "1.2.0",
+  "generatedAt": "2026-12-24T18:57:08.868Z",
+  "offlineWeb": {
+    "size": 3658483,
+    "sha256": "55c77b42ed44d9f187b4bfda0db3328905ab363e94d8852007c4d10c04ed2172"
+  },
+  "desktop": {
+    "size": 3658765,
+    "sha256": "0b9f95335d47d4dbeb28c4bd0964388630fe7474a64aaa983bfa1db6210b0faf"
+  },
+  "mobile": {
+    "size": 3658377,
+    "sha256": "4277422fdf1e4c41ac6ca712ce0f4fe8783152c8d82d4fb47909ee4eafd09fe1"
+  }
+}

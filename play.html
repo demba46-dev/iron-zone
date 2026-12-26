@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IRON ZONE — اللعب المباشر</title>
+  <meta name="theme-color" content="#0c0e0c" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Rajdhani:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/game/hud.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="vignette-damage" id="vignetteDamage"></div>
+  <div class="vignette-zone" id="vignetteZone"></div>
+
+  <!-- Scopes -->
+  <div class="scope-4x" id="scope4x"><div class="scope-cross"><div class="scope-dot"></div></div></div>
+  <div class="scope-reddot" id="scopeReddot"></div>
+
+  <!-- Active HUD -->
+  <div class="hud-layer" id="hudLayer">
+    <div class="compass-bar">
+      <span class="compass-dir" id="compassDir">N</span>
+      <span class="compass-deg" id="compassDeg">000°</span>
+    </div>
+
+    <div class="match-stats">
+      <div class="stat-chip alive"><span class="num" id="hudAlive">24</span><span class="lbl" id="lblAlive">متبقٍ</span></div>
+      <div class="stat-chip kills"><span class="num" id="hudKills">0</span><span class="lbl" id="lblKills">إقصاء</span></div>
+    </div>
+
+    <div class="zone-status" id="zoneStatus">
+      <span class="zone-dot"></span>
+      <span id="zoneText">P1 • 00:22</span>
+    </div>
+
+    <div class="kill-feed" id="killFeed"></div>
+
+    <div class="minimap-wrap" id="minimapWrap" title="Toggle Map (M)">
+      <canvas id="minimapCanvas" width="220" height="220"></canvas>
+      <span class="minimap-hint">M</span>
+    </div>
+
+    <div class="hud-top-actions">
+      <button type="button" class="hud-icon-btn" id="btnCamToggle" title="Camera (V)">TPP</button>
+      <button type="button" class="hud-icon-btn" id="btnMute" title="Audio">SFX</button>
+      <button type="button" class="hud-icon-btn" id="btnPause" title="Pause (Esc)">II</button>
+    </div>
+
+    <div class="crosshair" id="crosshair">
+      <span class="ch-line ch-top" id="chTop"></span>
+      <span class="ch-line ch-bot" id="chBot"></span>
+      <span class="ch-line ch-left" id="chLeft"></span>
+      <span class="ch-line ch-right" id="chRight"></span>
+      <span class="ch-dot"></span>
+    </div>
+    <div class="hitmarker" id="hitmarker"></div>
+
+    <div class="toast-msg" id="toastMsg"></div>
+    <div class="kill-banner" id="killBanner"></div>
+
+    <div class="alt-gauge" id="altGauge">
+      <div class="alt-val" id="altVal">78</div>
+      <div class="alt-lbl" id="altLbl">متر ارتفاع</div>
+    </div>
+
+    <div class="action-bar-wrap" id="actionBarWrap">
+      <div class="action-bar-label" id="actionBarLabel">إعادة التعبئة…</div>
+      <div class="action-bar-track"><div class="action-bar-fill" id="actionBarFill"></div></div>
+    </div>
+
+    <div class="loot-prompt" id="lootPrompt">
+      <span class="loot-key">F</span>
+      <span id="lootPromptText">التقاط</span>
+    </div>
+
+    <div class="bottom-hud">
+      <div class="weapons-row" id="weaponsRow"></div>
+      <div class="vitals-row">
+        <div class="armor-badges">
+          <span class="armor-badge" id="helmetBadge">H0</span>
+          <span class="armor-badge" id="vestBadge">V0</span>
+        </div>
+        <div class="bars-stack">
+          <div class="boost-track"><div class="boost-fill" id="boostFill"></div></div>
+          <div class="hp-track"><div class="hp-fill" id="hpFill"></div></div>
+        </div>
+        <div class="hp-num" id="hpNum">100</div>
+        <div class="utility-chips">
+          <button type="button" class="util-chip" id="btnHeal" title="Heal (H)">+ <span id="medCount">2</span></button>
+          <button type="button" class="util-chip" id="btnGrenade" title="Grenade (G)">G <span id="nadeCount">2</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Touch Controls -->
+  <div class="touch-controls" id="touchControls">
+    <div class="joystick-zone" id="joystickZone">
+      <div class="joystick-knob" id="joystickKnob"></div>
+    </div>
+    <div class="touch-actions">
+      <button type="button" class="t-btn" id="tAds">ADS</button>
+      <button type="button" class="t-btn" id="tReload">R</button>
+      <button type="button" class="t-btn" id="tJump">JMP</button>
+      <button type="button" class="t-btn" id="tLoot">F</button>
+      <button type="button" class="t-btn fire" id="tFire">FIRE</button>
+    </div>
+  </div>
+
+  <!-- Full Tactical Map -->
+  <div class="fullmap-overlay" id="fullmapOverlay">
+    <div class="fullmap-box">
+      <div class="fullmap-head">
+        <strong id="mapTitle">خريطة جزيرة الحديد</strong>
+        <button type="button" class="hud-icon-btn" id="closeMapBtn">×</button>
+      </div>
+      <canvas id="fullmapCanvas" width="520" height="520"></canvas>
+    </div>
+  </div>
+
+  <!-- Lobby Overlay -->
+  <div class="overlay-screen open" id="lobbyOverlay">
+    <div class="menu-card">
+      <div class="menu-brand">
+        <img src="./assets/icon-192.png" alt="IRON ZONE" />
+        <div>
+          <h1>IRON ZONE</h1>
+          <p id="lobbySub">منطقة الحديد — باتل رويال ثلاثية الأبعاد</p>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label" id="lblDiff">مستوى الذكاء الاصطناعي</label>
+        <div class="seg-row" id="diffGroup">
+          <button type="button" class="seg-btn" data-diff="easy" id="diffEasy">سهل</button>
+          <button type="button" class="seg-btn active" data-diff="normal" id="diffNormal">متوازن</button>
+          <button type="button" class="seg-btn" data-diff="hard" id="diffHard">قاسٍ</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label" id="lblCam">منظور اللعب الافتراضي</label>
+        <div class="seg-row two" id="camGroup">
+          <button type="button" class="seg-btn active" data-cam="TPP" id="camTpp">شخص ثالث (TPP)</button>
+          <button type="button" class="seg-btn" data-cam="FPP" id="camFpp">شخص أول (FPP)</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label" id="lblQual">جودة الرسوميات</label>
+        <div class="seg-row two" id="qualGroup">
+          <button type="button" class="seg-btn active" data-qual="high" id="qualHigh">عالية (ظلال كاملة)</button>
+          <button type="button" class="seg-btn" data-qual="perf" id="qualPerf">أداء سريع</button>
+        </div>
+      </div>
+
+      <button type="button" class="menu-btn primary" id="startBtn">بدء المعركة</button>
+      <a href="./index.html" class="menu-btn secondary" id="backHomeBtn">العودة للموقع الرسمي والتحميلات</a>
+
+      <div class="controls-mini">
+        <span><code>WASD</code> حركة</span>
+        <span><code>LMB/RMB</code> إطلاق/منظار</span>
+        <span><code>V</code> منظور</span>
+        <span><code>R</code> تعبئة</span>
+        <span><code>F</code> التقاط</span>
+        <span><code>G</code> قنبلة</span>
+        <span><code>H</code> إسعاف</span>
+        <span><code>M</code> خريطة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div class="overlay-screen" id="pauseOverlay">
+    <div class="menu-card">
+      <h2 style="text-align:center;margin-bottom:1.2rem;font-size:1.5rem" id="pauseTitle">إيقاف مؤقت</h2>
+      <button type="button" class="menu-btn primary" id="resumeBtn">متابعة القتال</button>
+      <button type="button" class="menu-btn secondary" id="restartFromPauseBtn">مباراة جديدة</button>
+      <a href="./index.html" class="menu-btn secondary" id="exitToSiteBtn">الموقع الرسمي</a>
+    </div>
+  </div>
+
+  <!-- Match End Overlay -->
+  <div class="overlay-screen" id="endOverlay">
+    <div class="menu-card">
+      <div class="end-rank" id="endRank">#1</div>
+      <h2 class="end-title" id="endTitle">انتصار ساحق! الناجي الأخير</h2>
+      <div class="end-stats-grid">
+        <div class="end-stat"><strong id="endKills">0</strong><span id="lblEndKills">الإقصاءات</span></div>
+        <div class="end-stat"><strong id="endDamage">0</strong><span id="lblEndDmg">إجمالي الضرر</span></div>
+        <div class="end-stat"><strong id="endHeadshots">0</strong><span id="lblEndHs">إصابات الرأس</span></div>
+        <div class="end-stat"><strong id="endTime">0s</strong><span id="lblEndTime">زمن البقاء</span></div>
+      </div>
+      <button type="button" class="menu-btn primary" id="playAgainBtn">إعادة اللعب</button>
+      <a href="./index.html" class="menu-btn secondary" id="endHomeBtn">العودة للموقع الرسمي</a>
+    </div>
+  </div>
+
+  <script type="module" src="./src/game/main.js"></script>
+</body>
+</html>

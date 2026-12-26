@@ -1,0 +1,28 @@
+{
+  "name": "IRON ZONE — منطقة الحديد",
+  "short_name": "IRON ZONE",
+  "description": "لعبة Battle Royale ثلاثية الأبعاد تكتيكية قابلة للعب والتثبيت على الكمبيوتر والجوال.",
+  "start_url": "./play.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d0f0d",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "action"],
+  "lang": "ar",
+  "dir": "rtl"
+}

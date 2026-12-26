@@ -1,0 +1,19 @@
+{
+  "name": "iron-zone-battle-royale",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "description": "IRON ZONE — Tactical 3D Battle Royale web game, PWA, and official download portal",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "package": "node scripts/build-downloads.mjs"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
